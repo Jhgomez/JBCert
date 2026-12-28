@@ -31,6 +31,8 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import java.nio.file.StandardOpenOption
 import java.security.MessageDigest
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.io.path.Path
 
@@ -60,7 +62,7 @@ class NasaApiClient(
     private val cacheHdDirectory: String
 ) {
     private val logger = LoggerFactory.getLogger(NasaApiClient::class.java)
-    private val baseUrl = "https://api.nasa.gov/planetary/apod"
+    private val baseUrl = "https://science.nasa.gov/wp-json/wp/v2/apod-basic"
 
     private val requestMutex = Mutex()
     private val hourlyRequestCounter = AtomicInteger(0)
@@ -81,12 +83,14 @@ class NasaApiClient(
 
     suspend fun getTodayApod(): ApodResponse {
         logger.info("Fetching today's APOD from NASA API")
-        return fetchSingleApod()
+        return getApodByDate(LocalDate.now())
     }
 
-    suspend fun getApodByDate(date: String): ApodResponse {
+    suspend fun getApodByDate(date: LocalDate): ApodResponse {
         logger.info("Fetching APOD for date $date from NASA API")
-        return fetchSingleApod(date = date)
+        val legacyFormat = DateTimeFormatter.ofPattern("yyMMdd")
+
+        return fetchSingleApod(date = date.format(legacyFormat))
     }
 
     suspend fun getRandomApod(): ApodResponse {
@@ -157,14 +161,14 @@ class NasaApiClient(
             .digest(url.toByteArray())
             .toHexString()
 
-    private suspend fun fetchSingleApod(date: String? = null): ApodResponse {
+    private suspend fun fetchSingleApod(date: String): ApodResponse {
         return requestMutex.withLock {
             enforceRateLimits()
 
-            val response = httpClient.get(baseUrl) {
+            val response = httpClient.get(baseUrl+"/$date") {
                 url {
                     parameters.append("api_key", apiKey)
-                    date?.let { parameters.append("date", it) }
+//                    date?.let { parameters.append("date", it) }
                 }
             }
 

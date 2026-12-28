@@ -64,7 +64,7 @@ class ApodService(
             cachedApod
         } else {
             logger.info("Fetching APOD for $date from NASA API")
-            val apod = nasaApiClient.getApodByDate(date.toString())
+            val apod = nasaApiClient.getApodByDate(date)
             apodDao.save(apod)
             apod
         }
@@ -160,7 +160,7 @@ class ApodService(
             try {
                 if (apodDao.getByDate(currentDate) == null) {
                     try {
-                        val apod = nasaApiClient.getApodByDate(currentDate.toString())
+                        val apod = nasaApiClient.getApodByDate(currentDate)
                         apodDao.save(apod)
                         count++
                         delay(600)
@@ -216,7 +216,7 @@ class ApodService(
         while (!currentDate.isAfter(endDate)) {
             try {
                 if (apodDao.getByDate(currentDate) == null) {
-                    val apod = nasaApiClient.getApodByDate(currentDate.toString())
+                    val apod = nasaApiClient.getApodByDate(currentDate)
                     apodDao.save(apod)
                     count++
                 }
