@@ -17,7 +17,7 @@ sqldelight {
         register("FullstackDb") {
             packageName.set("okik.tech.fullstack.db")
             dialect("app.cash.sqldelight:sqlite-3-38-dialect:2.3.2")
-            generateAsync.set(true)
+            generateAsync.set(false)
             treatNullAsUnknownForEquality = true
         }
     }

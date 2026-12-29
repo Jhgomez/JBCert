@@ -1,9 +1,9 @@
 package okik.tech.fullstack.data.db.dao
 
 import androidx.paging.PagingSource
-import app.cash.sqldelight.async.coroutines.awaitAsList
-import app.cash.sqldelight.async.coroutines.awaitAsOne
-import app.cash.sqldelight.async.coroutines.awaitAsOneOrNull
+//import app.cash.sqldelight.async.coroutines.awaitAsList
+//import app.cash.sqldelight.async.coroutines.awaitAsOne
+//import app.cash.sqldelight.async.coroutines.awaitAsOneOrNull
 import kotlinx.coroutines.CoroutineDispatcher
 import okik.tech.fullstack.data.db.paging.AsyncOffsetQueryPagingSource
 import okik.tech.fullstack.db.ApodEntity
@@ -23,10 +23,12 @@ class ApodDaoImpl(
             queryProvider = queries::apodsPage
         )
 
-    override suspend fun selectAll(): List<ApodEntity> = queries.selectAll().awaitAsList()
+//    override suspend fun selectAll(): List<ApodEntity> = queries.selectAll().awaitAsList()
+    override suspend fun selectAll(): List<ApodEntity> = queries.selectAll().executeAsList()
 
     override suspend fun selectById(dateId: Long): ApodEntity? =
-        queries.selectById(dateId).awaitAsOneOrNull()
+        queries.selectById(dateId).executeAsOneOrNull()
+//        queries.selectById(dateId).awaitAsOneOrNull()
 
 
     override suspend fun upsertApods(apods: Array<ApodEntity>): Array<ApodEntity> {

@@ -7,16 +7,21 @@ import app.cash.sqldelight.SuspendingTransacter
 import app.cash.sqldelight.Transacter
 import app.cash.sqldelight.TransacterBase
 import app.cash.sqldelight.TransactionCallbacks
-import app.cash.sqldelight.async.coroutines.awaitAsList
-import app.cash.sqldelight.async.coroutines.awaitAsOne
+import app.cash.sqldelight.db.QueryResult
+import app.cash.sqldelight.db.SqlDriver
+import app.cash.sqldelight.db.SqlSchema
+//import app.cash.sqldelight.async.coroutines.awaitAsList
+//import app.cash.sqldelight.async.coroutines.awaitAsOne
 import kotlinx.coroutines.withContext
+import okik.tech.fullstack.db.FullstackDb
 import kotlin.coroutines.CoroutineContext
 import kotlin.properties.Delegates
 
 class AsyncOffsetQueryPagingSource<RowType : Any>(
     private val queryProvider: (limit: Long, offset: Long) -> Query<RowType>,
     private val countQuery: Query<Long>,
-    private val transacter: SuspendingTransacter,
+//    private val transacter: SuspendingTransacter,
+    private val transacter: TransacterBase
     private val context: CoroutineContext,
     private val initialOffset: Int = 0,
 ) : PagingSource<Int, RowType>(), Query.Listener {
