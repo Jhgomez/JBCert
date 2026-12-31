@@ -1,6 +1,6 @@
 package okik.tech.fullstack.data.db.di
 
-//import app.cash.sqldelight.async.coroutines.awaitCreate
+import app.cash.sqldelight.async.coroutines.awaitCreate
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.worker.WebWorkerDriver
 import okik.tech.fullstack.db.FullstackDb
@@ -17,8 +17,7 @@ val worker: Worker = createWorker()
 actual suspend fun getDriverModule(): Module {
     val driver = WebWorkerDriver(worker)
 
-//    FullstackDb.Schema.awaitCreate(driver)
-    FullstackDb.Schema.create(driver
+    FullstackDb.Schema.awaitCreate(driver)
 
     return module {
         single<SqlDriver> { driver }

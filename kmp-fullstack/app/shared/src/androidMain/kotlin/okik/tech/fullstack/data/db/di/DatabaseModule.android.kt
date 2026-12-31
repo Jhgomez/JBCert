@@ -1,6 +1,6 @@
 package okik.tech.fullstack.data.db.di
 
-//import app.cash.sqldelight.async.coroutines.synchronous
+import app.cash.sqldelight.async.coroutines.synchronous
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 import kotlinx.coroutines.Dispatchers
@@ -14,8 +14,7 @@ actual val driverModule: Module = module {
 
     single<SqlDriver> {
         AndroidSqliteDriver(
-//            schema = FullstackDb.Schema.synchronous(),
-            schema = FullstackDb.Schema
+            schema = FullstackDb.Schema.synchronous(),
             context = androidContext(),
             name = "fullstackDb"
         )

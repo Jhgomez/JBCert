@@ -17,7 +17,7 @@ sqldelight {
         register("FullstackDb") {
             packageName.set("okik.tech.fullstack.db")
             dialect("app.cash.sqldelight:sqlite-3-38-dialect:2.3.2")
-            generateAsync.set(false)
+            generateAsync.set(true)
             treatNullAsUnknownForEquality = true
         }
     }
@@ -79,6 +79,7 @@ kotlin {
         }
         commonMain.dependencies {
             api(project(":core"))
+            implementation(project(":app:localpaging3"))
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
@@ -110,7 +111,7 @@ kotlin {
 
 //            implementation(libs.paging.common)
             implementation(libs.paging.compose)
-            implementation(libs.sqldelight.paging3)
+//            implementation(libs.sqldelight.paging3)
             implementation(libs.sqldelight.coroutines)
         }
         commonTest.dependencies {

@@ -1,6 +1,6 @@
 package okik.tech.fullstack.data.db.dao
 
-//import app.cash.sqldelight.async.coroutines.awaitAsOne
+import app.cash.sqldelight.async.coroutines.awaitAsOne
 import okik.tech.fullstack.db.FullstackDb
 import okik.tech.fullstack.db.PageInfoEntity
 
